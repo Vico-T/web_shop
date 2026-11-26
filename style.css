@@ -8,6 +8,10 @@
             -webkit-text-stroke: 1px #c5810a;
             margin: 0;
         }
+        .logo{
+        text-decoration: none;
+        color: black;
+        }
 
         h2 {
             color: rgb(53, 169, 3);
@@ -273,3 +277,7 @@
             color: white;
             text-decoration: none;
         }
+.logo a {
+  text-decoration: none;
+  color:#000000
+}
