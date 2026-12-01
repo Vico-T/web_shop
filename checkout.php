@@ -1,23 +1,21 @@
-<!DOCTYPE html>
-<html lang="en">
+   <?php 
+      include('includes/header.php');
+      if(isset($_GET['id'])){
+      $id = $_GET['id'];
+      $stmt = $pdo->prepare("SELECT * FROM producten WHERE id = ?");
+      $stmt->execute([$id]);
+      $product_detail = $stmt->fetch();
+      }
+      ?>
 
-<head>
-   <link rel="stylesheet" href="style.css">
-   <meta charset="UTF-8">
-   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <title>Checkout</title>
-</head>
-
-<body>
-   <?php
-   include('includes/menubalk.php');
-   ?>
    <h1>Check Out</h1>
-   <form class="formulier">
+   <?php if(isset($id)){
+   ?>
+   <form action="bedankt.php" method="post" class="formulier">
+      <input type="hidden" name="product_id" value="<?php echo $product_detail['id'];?>">
+      <h2>Bestellen: <?php echo $product_detail['naam'];?></h2>
 
-   <!-- </form> -->
-
-   <div class="gegevens">
+    <div class="gegevens">
       <label for="naam">Fist name</label>
       <input type="text" id="voornaam" name="voornaam" placeholder="Lucas" required>
    </div>
@@ -75,13 +73,18 @@
       <input type="checkbox" id="checkbox" name="checkbox" required>
    </div>
    <br>
-    </form>
-   <input type="submit" value="Place Order" class="knop">
+   <input type="submit" value="Place Order" class="knop" href="bedankt.php">
+</form>
+<?php
+   } else {?>
+   <p>No products selected</p>
+   <?php
+   }?>
    <br>
    <br>
    <a href="javascript:history.back();"><button class="btnpuls">&larr; Back</button></a>
    <br>
    <a href="index.php" class="btnpuls"><button>&larr; Home</button></a>
-</body>
-
-</html>
+<?php
+include('includes/footer.php');
+?>

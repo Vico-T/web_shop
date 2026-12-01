@@ -1,5 +1,6 @@
         body {
             background-image: linear-gradient(grey, rgb(85, 85, 85));
+            /* background-color: rgb(74, 169, 198); */
             min-height: 100vh;
         }
 
@@ -47,6 +48,7 @@
             border-radius: 20px;
             border-width: 4px;
             border-color: white;
+            z-index: 10;
         }
 
         .price {
@@ -72,6 +74,10 @@
         .but:hover {
             background-color: rgb(112, 112, 112);
             border: solid rgb(86, 86, 86)
+        }
+
+        input.knop{
+            cursor: pointer;
         }
 
         /* cards */
@@ -276,8 +282,11 @@
             background-color: #000000;
             color: white;
             text-decoration: none;
+            display: flex;
+            align-items: end;
         }
-.logo a {
-  text-decoration: none;
-  color:#000000
-}
+
+        .logo a {
+            text-decoration: none;
+            color:#000000
+        }

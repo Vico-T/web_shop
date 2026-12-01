@@ -1,19 +1,6 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>swordsswap</title>
-    <link rel="stylesheet" href="style.css">
-
-</head>
-
-<body>
     <?php
-    include ('includes/menubalk.php');
+    include ('includes/header.php');
     include ('includes/scrollbalk.php');
-    include ('includes/db.php');
      $producten_deel1 = $pdo->query("SELECT * FROM producten WHERE id<7")->fetchAll();
      $producten_deel2 = $pdo->query("SELECT * FROM producten WHERE id>6")->fetchAll();
     ?>
@@ -79,6 +66,3 @@
     <?php
     include('includes/footer.php');
     ?>
-</body>
-
-</html>
